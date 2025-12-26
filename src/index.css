@@ -1,0 +1,207 @@
+@import 'tailwindcss';
+
+:root {
+	--background: 222.2 84% 4.9%;
+	--foreground: 210 40% 98%;
+
+	--card: 222.2 84% 4.9%;
+	--card-foreground: 210 40% 98%;
+
+	--primary: 217.2 91.2% 59.8%;
+	--primary-foreground: 222.2 47.4% 11.2%;
+
+	--secondary: 217.2 32.6% 17.5%;
+	--secondary-foreground: 210 40% 98%;
+
+	--destructive: 0 62.8% 30.6%;
+	--destructive-foreground: 210 40% 98%;
+}
+
+@theme {
+	--color-background: hsl(var(--background));
+	--color-foreground: hsl(var(--foreground));
+
+	--color-card: hsl(var(--card));
+	--color-card-foreground: hsl(var(--card-foreground));
+
+	--color-primary: hsl(var(--primary));
+	--color-primary-foreground: hsl(var(--primary-foreground));
+
+	--color-secondary: hsl(var(--secondary));
+	--color-secondary-foreground: hsl(var(--secondary-foreground));
+
+	--color-destructive: hsl(var(--destructive));
+	--color-destructive-foreground: hsl(var(--destructive-foreground));
+
+	--radius-lg: 0.75rem;
+	--radius-md: 0.5rem;
+	--radius-sm: 0.25rem;
+}
+
+@layer base {
+	* {
+		@apply border-0;
+	}
+
+	body {
+		@apply bg-background text-foreground;
+		font-family: 'Inter', sans-serif;
+		-webkit-font-smoothing: antialiased;
+	}
+
+	/* Scrollbar personalizada */
+	::-webkit-scrollbar {
+		width: 6px;
+	}
+
+	::-webkit-scrollbar-track {
+		background: #1e293b;
+		border-radius: 3px;
+	}
+
+	::-webkit-scrollbar-thumb {
+		background: #475569;
+		border-radius: 3px;
+	}
+
+	::-webkit-scrollbar-thumb:hover {
+		background: #64748b;
+	}
+}
+
+@layer utilities {
+	.glass-card {
+		background: rgba(30, 41, 59, 0.8);
+		backdrop-filter: blur(5px);
+		border: 1px solid rgba(255, 255, 255, 0.08);
+	}
+
+	.progress-gradient {
+		background: linear-gradient(90deg, #2563eb 0%, #059669 100%);
+	}
+
+	.hover-subtle {
+		transition: all 0.2s ease;
+	}
+
+	.hover-subtle:hover {
+		transform: translateY(-1px);
+		border-color: rgba(255, 255, 255, 0.15);
+	}
+
+	.completed-task {
+		opacity: 0.6;
+		position: relative;
+	}
+
+	.completed-task::after {
+		content: '';
+		position: absolute;
+		top: 50%;
+		left: 0;
+		right: 0;
+		height: 1px;
+		background: #059669;
+		transform: translateY(-50%);
+	}
+
+	.subject-badge {
+		padding: 2px 8px;
+		border-radius: 12px;
+		font-size: 0.75rem;
+		font-weight: 600;
+	}
+
+	.subject-especifico {
+		background: rgba(30, 64, 175, 0.2);
+		color: #93c5fd;
+		border: 1px solid rgba(30, 64, 175, 0.3);
+	}
+	.subject-legislacao {
+		background: rgba(126, 34, 206, 0.2);
+		color: #c4b5fd;
+		border: 1px solid rgba(126, 34, 206, 0.3);
+	}
+	.subject-portugues {
+		background: rgba(5, 150, 105, 0.2);
+		color: #6ee7b7;
+		border: 1px solid rgba(5, 150, 105, 0.3);
+	}
+	.subject-revisao {
+		background: rgba(180, 83, 9, 0.2);
+		color: #fbbf24;
+		border: 1px solid rgba(180, 83, 9, 0.3);
+	}
+	.subject-simulado {
+		background: rgba(185, 28, 28, 0.2);
+		color: #fca5a5;
+		border: 1px solid rgba(185, 28, 28, 0.3);
+	}
+	.subject-padroes {
+		background: rgba(14, 165, 233, 0.2);
+		color: #7dd3fc;
+		border: 1px solid rgba(14, 165, 233, 0.3);
+	}
+	.subject-frontend {
+		background: rgba(192, 38, 211, 0.2);
+		color: #e9d5ff;
+		border: 1px solid rgba(192, 38, 211, 0.3);
+	}
+	.subject-arquitetura {
+		background: rgba(245, 158, 11, 0.2);
+		color: #fde68a;
+		border: 1px solid rgba(245, 158, 11, 0.3);
+	}
+	.subject-engenharia {
+		background: rgba(16, 185, 129, 0.2);
+		color: #a7f3d0;
+		border: 1px solid rgba(16, 185, 129, 0.3);
+	}
+
+	.week-active {
+		border-color: #2563eb !important;
+		background: rgba(37, 99, 235, 0.05);
+	}
+
+	.urgente-badge {
+		animation: blink 2s infinite;
+	}
+
+	@keyframes blink {
+		0%,
+		100% {
+			opacity: 1;
+		}
+		50% {
+			opacity: 0.5;
+		}
+	}
+
+	@keyframes fadeIn {
+		from {
+			opacity: 0;
+		}
+		to {
+			opacity: 1;
+		}
+	}
+
+	@keyframes slideIn {
+		from {
+			transform: translateY(-5px);
+			opacity: 0;
+		}
+		to {
+			transform: translateY(0);
+			opacity: 1;
+		}
+	}
+
+	.fade-in {
+		animation: fadeIn 0.3s ease-in-out;
+	}
+
+	.slide-in {
+		animation: slideIn 0.4s ease-out;
+	}
+}
